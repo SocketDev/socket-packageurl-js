@@ -1,6 +1,6 @@
 {
   "name": "@socketregistry/packageurl-js",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Socket.dev optimized package override for packageurl-js",
   "keywords": [
     "Socket.dev",
@@ -275,7 +275,7 @@
     "@sinclair/typebox": "catalog:",
     "@socketregistry/packageurl-js": "catalog:",
     "@socketregistry/packageurl-js-stable": "catalog:",
-    "@socketsecurity/lib": "catalog:",
+    "@socketsecurity/lib": "7.2.0",
     "@socketsecurity/lib-stable": "catalog:",
     "@socketsecurity/registry": "catalog:",
     "@socketsecurity/registry-stable": "catalog:",

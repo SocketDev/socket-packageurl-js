@@ -213,6 +213,35 @@
       },
       "description": "Keyless local AI opt-ins. Per-repo, default all-off."
     },
+    "credentials": {
+      "type": "object",
+      "properties": {
+        "secretResolvers": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "one-password"
+              },
+              {
+                "type": "string",
+                "const": "bitwarden"
+              },
+              {
+                "type": "string",
+                "const": "vault"
+              },
+              {
+                "type": "string",
+                "const": "aws-secrets-manager"
+              }
+            ]
+          },
+          "description": "Ordered secret-manager resolvers for credential discovery. Default: [\"one-password\"]. Each resolver fails closed: an unresolvable reference errors rather than passing through."
+        }
+      }
+    },
     "apple": {
       "type": "object",
       "properties": {
