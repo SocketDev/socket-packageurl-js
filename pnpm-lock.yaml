@@ -1235,16 +1235,6 @@ importers:
         specifier: 'catalog:'
         version: 26.6.4
 
-  .claude/hooks/fleet/commit-paths-are-named-guard:
-    dependencies:
-      '@socketsecurity/lib-stable':
-        specifier: 'catalog:'
-        version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
   .claude/hooks/fleet/commit-pr-nudge:
     devDependencies:
       '@types/node':
@@ -1400,16 +1390,6 @@ importers:
         specifier: 'catalog:'
         version: 26.6.4
 
-  .claude/hooks/fleet/disowned-dirt-guard:
-    dependencies:
-      '@socketsecurity/lib-stable':
-        specifier: 'catalog:'
-        version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
   .claude/hooks/fleet/dogfood-cascade-nudge:
     dependencies:
       '@socketsecurity/lib-stable':
@@ -1499,16 +1479,6 @@ importers:
         version: 26.6.4
 
   .claude/hooks/fleet/file-size-nudge:
-    dependencies:
-      '@socketsecurity/lib-stable':
-        specifier: 'catalog:'
-        version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/fixer-peer-edits-nudge:
     dependencies:
       '@socketsecurity/lib-stable':
         specifier: 'catalog:'
@@ -1749,12 +1719,6 @@ importers:
       '@socketsecurity/lib-stable':
         specifier: 'catalog:'
         version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/live-edit-collision-guard:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -2441,7 +2405,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.4
 
-  .claude/hooks/fleet/no-subagent-commit-guard:
+  .claude/hooks/fleet/no-subagent-publish-guard:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -2550,6 +2514,8 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.4
+
+  .claude/hooks/fleet/no-vault-read-guard: {}
 
   .claude/hooks/fleet/no-verify-format-nudge:
     dependencies:
@@ -2716,34 +2682,6 @@ importers:
         specifier: 'catalog:'
         version: 26.6.4
 
-  .claude/hooks/fleet/parallel-agent-on-stop-nudge:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/parallel-agent-removal-nudge:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/parallel-agent-spawn-nudge:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/parallel-agent-staging-guard:
-    dependencies:
-      shell-quote:
-        specifier: 'catalog:'
-        version: 1.12.0
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
   .claude/hooks/fleet/parallel-spawn-nudge:
     devDependencies:
       '@types/node':
@@ -2787,22 +2725,6 @@ importers:
         version: 26.6.4
 
   .claude/hooks/fleet/peer-resource-lease-guard:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/peer-uncommitted-work-guard:
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
-  .claude/hooks/fleet/peer-workstream-guard:
-    dependencies:
-      '@socketsecurity/lib-stable':
-        specifier: 'catalog:'
-        version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -3403,16 +3325,6 @@ importers:
         specifier: 'catalog:'
         version: 26.6.4
 
-  .claude/hooks/fleet/shared-index-add-nudge:
-    dependencies:
-      '@socketsecurity/lib-stable':
-        specifier: 'catalog:'
-        version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.4
-
   .claude/hooks/fleet/shell-substitution-in-message-guard:
     devDependencies:
       '@socketsecurity/lib-stable':
@@ -3915,6 +3827,12 @@ importers:
       '@socketsecurity/lib-stable':
         specifier: 'catalog:'
         version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261005.1)'
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.4
+
+  .claude/hooks/fleet/yubikey-otp-silence-nudge:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
