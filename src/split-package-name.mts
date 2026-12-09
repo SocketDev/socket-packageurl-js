@@ -10,14 +10,7 @@
  *   This is the single spec-aware table they can call instead.
  */
 
-import { ErrorCtor } from '@socketsecurity/lib/primordials/error'
-import {
-  StringPrototypeIncludes,
-  StringPrototypeIndexOf,
-  StringPrototypeLastIndexOf,
-  StringPrototypeSlice,
-  StringPrototypeStartsWith,
-} from '@socketsecurity/lib/primordials/string'
+import { ErrorCtor, StringPrototypeIncludes, StringPrototypeIndexOf, StringPrototypeLastIndexOf, StringPrototypeSlice, StringPrototypeStartsWith } from './primordials.mjs'
 
 import { normalizeType } from './normalize.mjs'
 

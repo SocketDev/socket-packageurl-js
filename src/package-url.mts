@@ -38,18 +38,8 @@ import {
   normalizeVersion,
 } from './normalize.mjs'
 import { isObject, recursiveFreeze } from './objects.mjs'
-import { JSONStringify } from '@socketsecurity/lib/primordials/json'
-import {
-  ObjectCreate,
-  ObjectFreeze,
-  ObjectKeys,
-} from '@socketsecurity/lib/primordials/object'
-import {
-  ReflectDefineProperty,
-  ReflectGetOwnPropertyDescriptor,
-  ReflectSetPrototypeOf,
-} from '@socketsecurity/lib/primordials/reflect'
-import { StringPrototypeTrim } from '@socketsecurity/lib/primordials/string'
+import { JSONStringify } from './primordials.mjs'
+import { ObjectCreate, ObjectFreeze, ObjectKeys, ReflectDefineProperty, ReflectGetOwnPropertyDescriptor, ReflectSetPrototypeOf, StringPrototypeTrim } from './primordials.mjs'
 import { PurlComponent } from './purl-component.mjs'
 import { PurlQualifierNames } from './purl-qualifier-names.mjs'
 import { PurlType, PurlTypeValidator, PurlTypNormalizer } from './purl-type.mjs'

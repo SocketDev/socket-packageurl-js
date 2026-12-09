@@ -3,11 +3,11 @@
  *   https://github.com/package-url/purl-spec/blob/main/types-doc/maven-definition.md.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage, PurlError } from '../error.mjs'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
+import { StringPrototypeIncludes } from '../primordials.mjs'
 import {
   validateNoInjectionByType,
   validateRequiredByType,

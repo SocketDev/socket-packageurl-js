@@ -3,7 +3,7 @@
  *   handling for invalid encoded strings.
  */
 import { PurlError } from './error.mjs'
-import { decodeURIComponent as GlobalDecodeUriComponent } from '@socketsecurity/lib/primordials/globals'
+import { decodeURIComponent as GlobalDecodeUriComponent } from './primordials.mjs'
 
 // lib 6.0.3 dropped the `decodeComponent` alias from primordials/globals; it
 // was just the global decodeURIComponent. Re-derive it from the

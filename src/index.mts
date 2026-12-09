@@ -40,12 +40,12 @@ SOFTWARE.
 
 /* v8 ignore start - Re-export only file, no logic to test */
 
-export type { PURLString } from '@socketsecurity/lib/eco/purl'
+export type { PURLString } from './ecosystems.mjs'
 // ============================================================================
 // Registry Integration
 // ============================================================================
 // Re-export PURL types from `socket-registry` for consistency
-export { PURL_Type } from '@socketsecurity/lib/eco/purl'
+export { PURL_Type } from './ecosystems.mjs'
 // ============================================================================
 // TypeScript Type Definitions
 // ============================================================================

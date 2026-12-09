@@ -1,4 +1,4 @@
-import { spawnSync } from '@socketsecurity/lib-stable/process/spawn/child'
+import { spawnSync } from '../../scripts/utils/child.mts'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
@@ -11,7 +11,7 @@ export function assertCliHelp(
   options?: { usage?: string | undefined } | undefined,
 ): void {
   const script = fileURLToPath(
-    new URL(`../../scripts/repo/${runner}.mts`, import.meta.url),
+    new URL(`../../scripts/${runner}.mts`, import.meta.url),
   )
   const result = spawnSync(process.execPath, [script, '--help'], {
     cwd: root,

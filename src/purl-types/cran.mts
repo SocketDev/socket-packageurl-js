@@ -4,11 +4,10 @@
  */
 
 import { errorMessage } from '../error.mjs'
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
-import { ArrayPrototypeIncludes } from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeIncludes } from '../primordials.mjs'
+import { StringPrototypeIncludes, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import {
   validateNoInjectionByType,
   validateRequiredByType,

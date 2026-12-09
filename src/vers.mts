@@ -15,20 +15,8 @@ import { PurlError } from './error.mjs'
 import {
   ArrayPrototypeJoin,
   ArrayPrototypePush,
-} from '@socketsecurity/lib/primordials/array'
-import { decodeURIComponent as GlobalDecodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { MapCtor, SetCtor } from '@socketsecurity/lib/primordials/map-set'
-import { ObjectFreeze } from '@socketsecurity/lib/primordials/object'
-import { RegExpPrototypeTest } from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringPrototypeIncludes,
-  StringPrototypeIndexOf,
-  StringPrototypeReplace,
-  StringPrototypeSlice,
-  StringPrototypeSplit,
-  StringPrototypeStartsWith,
-  StringPrototypeToLowerCase,
-} from '@socketsecurity/lib/primordials/string'
+} from './primordials.mjs'
+import { MapCtor, ObjectFreeze, RegExpPrototypeTest, SetCtor, StringPrototypeIncludes, StringPrototypeIndexOf, StringPrototypeReplace, StringPrototypeSlice, StringPrototypeSplit, StringPrototypeStartsWith, StringPrototypeToLowerCase, decodeURIComponent as GlobalDecodeUriComponent } from './primordials.mjs'
 import { isSemverString } from './strings.mjs'
 
 export {

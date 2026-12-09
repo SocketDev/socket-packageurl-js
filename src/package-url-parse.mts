@@ -28,20 +28,8 @@ SOFTWARE.
 
 import { decodePurlComponent } from './decode.mjs'
 import { PurlError } from './error.mjs'
-import { RegExpPrototypeTest } from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringPrototypeIncludes,
-  StringPrototypeIndexOf,
-  StringPrototypeLastIndexOf,
-  StringPrototypeSlice,
-  StringPrototypeSplit,
-  StringPrototypeStartsWith,
-} from '@socketsecurity/lib/primordials/string'
-import {
-  URLCtor,
-  URLSearchParamsCtor,
-} from '@socketsecurity/lib/primordials/url'
-import { ErrorCtor } from '@socketsecurity/lib/primordials/error'
+import { RegExpPrototypeTest } from './primordials.mjs'
+import { ErrorCtor, StringPrototypeIncludes, StringPrototypeIndexOf, StringPrototypeLastIndexOf, StringPrototypeSlice, StringPrototypeSplit, StringPrototypeStartsWith, URLCtor, URLSearchParamsCtor } from './primordials.mjs'
 import { isBlank, trimLeadingSlashes } from './strings.mjs'
 
 import type { ParsedPurlComponents } from './package-url.mjs'

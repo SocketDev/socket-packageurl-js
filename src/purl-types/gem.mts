@@ -3,15 +3,14 @@
  *   https://github.com/package-url/purl-spec/blob/main/types-doc/gem-definition.md.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage } from '../error.mjs'
 import {
   ArrayIsArray,
   ArrayPrototypeSome,
-} from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+} from '../primordials.mjs'
+import { StringPrototypeIncludes, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import { validateEmptyByType, validateNoInjectionByType } from '../validate.mjs'
 
 import type { ExistsOptions, ExistsResult } from './npm.mjs'
@@ -33,8 +32,7 @@ export interface PurlObject {
  * version from the versions array.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -45,11 +43,6 @@ export interface PurlObject {
  *   // Validate specific version
  *   const result = await gemExists('rake', { version: '13.0.0' })
  *   // -> { exists: true, latestVersion: '13.1.0' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'gem' })
- *   const result = await gemExists('rails', { cache })
  *
  *   // Non-existent gem
  *   const result = await gemExists('this-gem-does-not-exist')

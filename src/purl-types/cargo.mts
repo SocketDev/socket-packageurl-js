@@ -4,11 +4,10 @@
  */
 
 import { errorMessage } from '../error.mjs'
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
-import { ArrayPrototypeSome } from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeSome } from '../primordials.mjs'
+import { StringPrototypeIncludes, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import { validateEmptyByType, validateNoInjectionByType } from '../validate.mjs'
 
 import type { ExistsOptions, ExistsResult } from './npm.mjs'
@@ -32,8 +31,7 @@ export interface PurlObject {
  * **Note:** `crates.io` requires a `User-Agent` header for API requests.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -44,11 +42,6 @@ export interface PurlObject {
  *   // Validate specific version
  *   const result = await cargoExists('tokio', { version: '1.35.0' })
  *   // -> { exists: true, latestVersion: '1.36.0' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'cargo' })
- *   const result = await cargoExists('serde', { cache })
  *
  *   // Non-existent crate
  *   const result = await cargoExists('this-crate-does-not-exist')

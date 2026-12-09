@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildPurlCorpus,
   formatBenchResult,
-} from '../scripts/repo/bench-from-string.mts'
+} from '../scripts/bench-from-string.mts'
 
 describe('from-string benchmark helpers', () => {
   it('builds a deterministic mixed package URL corpus', () => {

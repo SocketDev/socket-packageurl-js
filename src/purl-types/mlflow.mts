@@ -3,7 +3,7 @@
  *   https://github.com/package-url/purl-spec/blob/main/PURL-TYPES.rst#mlflow.
  */
 
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { StringPrototypeIncludes } from '../primordials.mjs'
 import { lowerName } from '../strings.mjs'
 import { validateEmptyByType, validateNoInjectionByType } from '../validate.mjs'
 

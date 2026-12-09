@@ -1,143 +1,64 @@
-# Seeded from the socket-wheelhouse CI preset, then owned by this repo:
-# edit it here. Fleet CI runs check + test through the LOCAL composite
-# actions under .github/actions/, inlined, so there is no cross-repo
-# reusable workflow and no first-party `uses:@sha`.
-name: 'ci: gates'
-run-name: 'ci: gates'
+name: CI
 
-# PUSH, never pull_request. The fleet takes no outside contributions and
-# lands on main directly, so a pull_request trigger adds no coverage a push
-# trigger does not already give — and it is the fragile half: GitHub has
-# narrowed pull_request defaults for security, and a silently non-firing
-# trigger reads as a green repo with no CI at all.
 on:
+  pull_request:
   push:
     branches: [main]
-    tags: ['*']
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Bootstrap checkout
-        shell: bash
-        env:
-          # Route context through env (no ${{ }} in the shell body —
-          # zizmor expression-injection). Token authorizes the fetch inline and
-          # is never persisted to .git/config.
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote remove origin 2>/dev/null || true
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          FETCH_ARGS=(--no-tags --prune --depth 1 origin "${TRIGGER_REF}")
-          if [ -n "${GITHUB_TOKEN}" ]; then
-            AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-            git -c "http.${SERVER_URL}/.extraheader=AUTHORIZATION: basic ${AUTH_B64}" fetch "${FETCH_ARGS[@]}"
-          else
-            git fetch "${FETCH_ARGS[@]}"
-          fi
-          git checkout -q --detach FETCH_HEAD
-      - name: Set up and install
-        uses: ./.github/actions/fleet/setup-and-install
-        with:
-          # Full history: the commit-history checks (AI-attribution,
-          # release-boundary) read the default branch's history and refuse a
-          # shallow clone rather than false-green.
-          checkout-fetch-depth: '0'
-          socket-api-token: ${{ secrets.SOCKET_API_TOKEN_FOR_CLI_AND_SFW }}
-          # Thin-distribution CI auth: mint a contents:read-only token so the
-          # bootstrap fetch (fired by `prepare` during install) can download the
-          # fleet release bundle from the private wheelhouse. Both refs are
-          # empty on a non-thin member (var/secret unset) - the mint is skipped
-          # and the fetch no-ops. A thin member sets a dedicated read-only App's
-          # client-id var + private-key secret.
-          payload-token-client-id: ${{ secrets.SOCKET_RELEASE_CLIENT_ID || vars.SOCKET_RELEASE_CLIENT_ID }}
-          payload-token-private-key: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
-      - name: Run script
-        uses: ./.github/actions/fleet/run-script
-        with:
-          main-script: pnpm run check --all
-
   test:
     name: Test (${{ matrix.os }})
     strategy:
-      fail-fast: false
-      max-parallel: 4
+      fail-fast: true
       matrix:
-        # JS/TS tests only need a fast Linux run; cross-platform behavior is
-        # covered by unit tests, not the CI matrix.
-        os: [ubuntu-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    steps:
-      - name: Bootstrap checkout
+    timeout-minutes: 25
+    defaults:
+      run:
         shell: bash
+    steps:
+      - name: Check out source
         env:
-          # Route context through env (no ${{ }} in the shell body —
-          # zizmor expression-injection). Token authorizes the fetch inline and
-          # is never persisted to .git/config.
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
+          CHECKOUT_REF: ${{ github.sha }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git init -q
-          git config --local advice.detachedHead false
-          git remote remove origin 2>/dev/null || true
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          FETCH_ARGS=(--no-tags --prune --depth 1 origin "${TRIGGER_REF}")
-          if [ -n "${GITHUB_TOKEN}" ]; then
-            AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-            git -c "http.${SERVER_URL}/.extraheader=AUTHORIZATION: basic ${AUTH_B64}" fetch "${FETCH_ARGS[@]}"
-          else
-            git fetch "${FETCH_ARGS[@]}"
-          fi
-          git checkout -q --detach FETCH_HEAD
-      - name: Set up and install
-        uses: ./.github/actions/fleet/setup-and-install
-        with:
-          socket-api-token: ${{ secrets.SOCKET_API_TOKEN_FOR_CLI_AND_SFW }}
-          # Thin-distribution CI auth: mint a contents:read-only token so the
-          # bootstrap fetch (fired by `prepare` during install) can download the
-          # fleet release bundle from the private wheelhouse. Both refs are
-          # empty on a non-thin member (var/secret unset) - the mint is skipped
-          # and the fetch no-ops. A thin member sets a dedicated read-only App's
-          # client-id var + private-key secret.
-          payload-token-client-id: ${{ secrets.SOCKET_RELEASE_CLIENT_ID || vars.SOCKET_RELEASE_CLIENT_ID }}
-          payload-token-private-key: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
-      - name: Run script
-        uses: ./.github/actions/fleet/run-script
-        env:
-          # Authenticate build-time GitHub API reads (release listings,
-          # prebuilt-artifact downloads). Unauthenticated calls share the
-          # hosted runner's IP-scoped rate limit and 403 under load.
-          GH_TOKEN: ${{ github.token }}
-        with:
-          setup-script: pnpm run build
-          main-script: pnpm run test --ci
-      - name: Set up Node.js 18.20.8
-        uses: ./.github/actions/fleet/setup
-        with:
-          node-version: '18.20.8'
-      - name: Verify the built package on Node.js 18.20.8
-        run: >-
-          node -e "const { PackageURL } = require('./dist/index.js'); new
-          PackageURL('npm', undefined, 'lodash', '1.0.0', { key: 'value' },
-          undefined).toString()"
+          git remote add origin "$REPOSITORY_URL"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\r\n')
+          git -c "http.extraHeader=AUTHORIZATION: basic $auth" fetch --no-tags --depth 1 origin "$CHECKOUT_REF"
+          git checkout --quiet --detach FETCH_HEAD
+
+      - name: Install the toolchain
+        run: bash scripts/setup/release-tools.sh
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and check
+        run: pnpm run check
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Verify exports on Node 18.20.8
+        if: runner.os == 'Linux'
+        run: |
+          dir=$(mktemp -d)
+          version=18.20.8
+          archive=node-v$version-linux-x64.tar.xz
+          url=https://nodejs.org/dist/v$version
+          curl -fsSL "$url/SHASUMS256.txt" -o "$dir/SHASUMS256.txt"
+          curl -fsSL "$url/$archive" -o "$dir/$archive"
+          (cd "$dir" && awk -v file="$archive" '$2 == file { print; found++ } END { if (found != 1) exit 1 }' SHASUMS256.txt | sha256sum -c -)
+          tar -xJf "$dir/$archive" -C "$dir"
+          "$dir/${archive%.tar.xz}/bin/node" --test test/integration/minimum-node.test.mjs

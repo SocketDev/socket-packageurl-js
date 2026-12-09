@@ -3,10 +3,8 @@
  *   Package URL specification requirements and constraints.
  */
 import { PurlError, PurlInjectionError } from './error.mjs'
-import { ArrayIsArray } from '@socketsecurity/lib/primordials/array'
-import { ObjectKeys } from '@socketsecurity/lib/primordials/object'
-import { ReflectApply } from '@socketsecurity/lib/primordials/reflect'
-import { StringPrototypeCharCodeAt } from '@socketsecurity/lib/primordials/string'
+import { ArrayIsArray } from './primordials.mjs'
+import { ObjectKeys, ReflectApply, StringPrototypeCharCodeAt } from './primordials.mjs'
 import {
   findCommandInjectionCharCode,
   formatInjectionChar,

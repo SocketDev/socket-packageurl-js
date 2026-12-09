@@ -29,15 +29,8 @@ SOFTWARE.
  */
 
 import { isObject } from './objects.mjs'
-import { ArrayIsArray } from '@socketsecurity/lib/primordials/array'
-import { BufferByteLength } from '@socketsecurity/lib/primordials/buffer'
-import {
-  ErrorCtor,
-  SyntaxErrorCtor,
-} from '@socketsecurity/lib/primordials/error'
-import { JSONParse } from '@socketsecurity/lib/primordials/json'
-import { MapCtor } from '@socketsecurity/lib/primordials/map-set'
-import { ObjectFreeze } from '@socketsecurity/lib/primordials/object'
+import { ArrayIsArray } from './primordials.mjs'
+import { BufferByteLength, ErrorCtor, JSONParse, MapCtor, ObjectFreeze, SyntaxErrorCtor } from './primordials.mjs'
 import { parseString } from './package-url-parse.mjs'
 import { parseNpmSpecifier } from './purl-types/npm.mjs'
 import { ResultUtils } from './result.mjs'

@@ -80,8 +80,7 @@ export function getVersionedRegistryCheck(type: string) {
  * **Unsupported types:** Returns `{ exists: false, error: 'Unsupported type' }`
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -96,14 +95,6 @@ export function getVersionedRegistryCheck(type: string) {
  *   const pypiPurl = PackageURL.fromString('pkg:pypi/requests@2.28.1')
  *   const result = await purlExists(pypiPurl)
  *   // -> { exists: true, latestVersion: '2.31.0' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({
- *     ttl: 5 * 60 * 1000,
- *     prefix: 'purl-registry',
- *   })
- *   const result = await purlExists(npmPurl, { cache })
  *
  *   // Unsupported type
  *   const mavenPurl = PackageURL.fromString('pkg:maven/org.apache/commons@1.0')

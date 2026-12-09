@@ -4,13 +4,13 @@
  */
 
 import { encodeComponent } from '../encode.mjs'
-import { RegExpPrototypeTest } from '@socketsecurity/lib/primordials/regexp'
+import { RegExpPrototypeTest } from '../primordials.mjs'
 import {
   StringPrototypeCharCodeAt,
   StringPrototypeSlice,
   StringPrototypeToLowerCase,
   StringPrototypeTrim,
-} from '@socketsecurity/lib/primordials/string'
+} from '../primordials.mjs'
 import { validateNoInjectionByType } from '../validate.mjs'
 import { PurlError } from '../error.mjs'
 import { getNpmId, isNpmBuiltinName, isNpmLegacyName } from './npm-utils.mjs'

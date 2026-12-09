@@ -3,15 +3,8 @@
  *   for names, namespaces, versions, qualifiers, and subpaths.
  */
 import { isObject } from './objects.mjs'
-import { arrayToSorted } from '@socketsecurity/lib/polyfills/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { ObjectKeys } from '@socketsecurity/lib/primordials/object'
-import {
-  StringPrototypeIndexOf,
-  StringPrototypeReplaceAll,
-  StringPrototypeSlice,
-} from '@socketsecurity/lib/primordials/string'
-import { URLSearchParamsCtor } from '@socketsecurity/lib/primordials/url'
+import { arrayToSorted } from './primordials.mjs'
+import { ObjectKeys, StringPrototypeIndexOf, StringPrototypeReplaceAll, StringPrototypeSlice, URLSearchParamsCtor, encodeURIComponent as GlobalEncodeUriComponent } from './primordials.mjs'
 import { isNonEmptyString } from './strings.mjs'
 
 // packageurl-js's public `encodeComponent` is the global encodeURIComponent.

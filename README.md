@@ -1,10 +1,10 @@
 # @socketregistry/packageurl-js
 
 <a href="https://socket.dev/npm/package/@socketregistry/packageurl-js"><img src="https://badge.socket.dev/npm/package/@socketregistry/packageurl-js" alt="Socket Badge" height="20"></a>
-<picture><img src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/repo/coverage.svg?v=4b7ce6d0e5bf" height="20" alt="Coverage" /></picture>
+<picture><img src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/coverage.svg?v=4b7ce6d0e5bf" height="20" alt="Coverage" /></picture>
 
-[![Follow @SocketSecurity](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/fleet/badge-follow-x.svg)](https://twitter.com/SocketSecurity)
-[![Follow @socket.dev on Bluesky](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/fleet/badge-follow-bluesky.svg)](https://bsky.app/profile/socket.dev)
+[![Follow @SocketSecurity](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/badge-follow-x.svg)](https://twitter.com/SocketSecurity)
+[![Follow @socket.dev on Bluesky](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/badge-follow-bluesky.svg)](https://bsky.app/profile/socket.dev)
 
 TypeScript Package URL (PURL) parser and builder.
 Drop-in replacement for [`packageurl-js`](https://socket.dev/npm/package/packageurl-js) with full type safety, zero dependencies, and spec compliance with the [Package URL specification](https://github.com/package-url/purl-spec).
@@ -317,10 +317,9 @@ PURL_Type.PYPI // 'pypi'
 <summary>Contributor commands</summary>
 
 ```sh
-pnpm install   # Install dependencies
-pnpm build     # Build
-pnpm test      # Test
-pnpm check     # Lint + typecheck
+pnpm install --frozen-lockfile
+pnpm run check
+pnpm test
 ```
 
 </details>
@@ -331,8 +330,8 @@ MIT
 
 <div align="center">
   <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/fleet/socket-combomark-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/fleet/socket-combomark-light.svg">
-      <img width="320" height="91" alt="Socket" src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/fleet/socket-combomark-light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/socket-combomark-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/socket-combomark-light.svg">
+      <img width="320" height="91" alt="Socket" src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/socket-combomark-light.svg">
   </picture>
 </div>

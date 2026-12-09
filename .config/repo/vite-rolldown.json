@@ -1,3 +1,0 @@
-{
-  "allowEsbuild": "esbuild is retained as a fleet-baseline dev dependency for parity with socket-lib; the package build stays on rolldown"
-}

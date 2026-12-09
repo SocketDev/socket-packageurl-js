@@ -8,7 +8,7 @@ import { isNullishOrEmptyString } from './lang.mjs'
 import {
   StringPrototypeCharCodeAt,
   StringPrototypeIncludes,
-} from '@socketsecurity/lib/primordials/string'
+} from './primordials.mjs'
 import {
   findInjectionCharCode,
   formatInjectionChar,

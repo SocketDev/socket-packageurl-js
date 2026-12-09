@@ -1,16 +1,16 @@
 /**
  * @file CPAN (Perl) PURL validation.
- *   See docs/repo/purl-references.md for the reviewed type definition.
+ *   See docs/purl-references.md for the reviewed type definition.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage, PurlError } from '../error.mjs'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
+import { encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import {
   StringPrototypeIncludes,
   StringPrototypeToUpperCase,
-} from '@socketsecurity/lib/primordials/string'
+} from '../primordials.mjs'
 import { validateNoInjectionByType } from '../validate.mjs'
 
 import type { ExistsOptions, ExistsResult } from './npm.mjs'

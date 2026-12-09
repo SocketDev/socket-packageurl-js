@@ -575,10 +575,6 @@ const purl = PackageURL.fromString('pkg:npm/lodash@4.17.21')
 const result = await purlExists(purl)
 // -> { exists: true, latestVersion: '4.17.21' }
 
-// With caching
-import { createTtlCache } from '@socketsecurity/lib/cache-with-ttl'
-const cache = createTtlCache({ ttl: 5 * 60 * 1000 })
-await purlExists(purl, { cache })
 ```
 
 **Supported types:** npm, pypi, cargo, gem, maven, nuget, golang, composer, cocoapods, pub, hex, cpan, cran, hackage, conda, docker, vscode-extension

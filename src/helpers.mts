@@ -2,14 +2,7 @@
  * @file Helper function for creating namespace objects. Organizes helper
  *   functions by property names with configurable defaults and sorting.
  */
-import { arrayToSorted } from '@socketsecurity/lib/polyfills/array'
-import { ArrayPrototypeFlatMap } from '@socketsecurity/lib/primordials/array'
-import { SetCtor } from '@socketsecurity/lib/primordials/map-set'
-import {
-  ObjectCreate,
-  ObjectKeys,
-  ObjectValues,
-} from '@socketsecurity/lib/primordials/object'
+import { ArrayPrototypeFlatMap, ObjectCreate, ObjectKeys, ObjectValues, SetCtor, arrayToSorted } from './primordials.mjs'
 
 /**
  * Create namespace object organizing helpers by property names. Callers

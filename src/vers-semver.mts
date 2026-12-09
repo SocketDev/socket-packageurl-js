@@ -4,18 +4,8 @@
  *   VERS schemes.
  */
 import { PurlError } from './error.mjs'
-import { MathMin } from '@socketsecurity/lib/primordials/math'
-import { ObjectFreeze } from '@socketsecurity/lib/primordials/object'
-import {
-  RegExpPrototypeExec,
-  RegExpPrototypeTest,
-} from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringPrototypeSlice,
-  StringPrototypeSplit,
-  StringPrototypeStartsWith,
-  StringPrototypeTrim,
-} from '@socketsecurity/lib/primordials/string'
+import { MathMin } from './primordials.mjs'
+import { ObjectFreeze, RegExpPrototypeExec, RegExpPrototypeTest, StringPrototypeSlice, StringPrototypeSplit, StringPrototypeStartsWith, StringPrototypeTrim } from './primordials.mjs'
 
 /**
  * Valid VERS comparator operators.

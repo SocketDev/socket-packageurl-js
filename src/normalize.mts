@@ -3,16 +3,8 @@ import {
   ObjectCreate,
   ObjectEntries,
   ObjectFreeze,
-} from '@socketsecurity/lib/primordials/object'
-import { ReflectApply } from '@socketsecurity/lib/primordials/reflect'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeIndexOf,
-  StringPrototypeSlice,
-  StringPrototypeToLowerCase,
-  StringPrototypeTrim,
-} from '@socketsecurity/lib/primordials/string'
-import { URLSearchParamsCtor } from '@socketsecurity/lib/primordials/url'
+} from './primordials.mjs'
+import { ReflectApply, StringPrototypeCharCodeAt, StringPrototypeIndexOf, StringPrototypeSlice, StringPrototypeToLowerCase, StringPrototypeTrim, URLSearchParamsCtor } from './primordials.mjs'
 import { isBlank } from './strings.mjs'
 import type { QualifiersObject } from './purl-component.mjs'
 

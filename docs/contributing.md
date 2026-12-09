@@ -73,11 +73,9 @@ Per `CLAUDE.md`:
 - `{ __proto__: null, ...payload }` for config/return/internal
   objects.
 - No dynamic imports (`await import(...)`).
-- No `fetch()` - use `httpJson` / `httpText` / `httpRequest` from
-  `@socketsecurity/lib/http-request`.
-- For file existence: `existsSync` from `node:fs`. For deletion:
-  `safeDelete` / `safeDeleteSync` from `@socketsecurity/lib/fs` -
-  never reach directly for `fs.rm` / `fs.unlink` / `fs.rmdir`.
+- Use the local `httpJson` helper for registry requests.
+- Use `existsSync` from `node:fs` to check file existence and the helpers in
+  `scripts/utils/files.mts` to remove files in tooling.
 - Default to NO comments in code. Only where the WHY is
   non-obvious to a senior engineer.
 - Use the `Edit` tool for text changes; never `sed` / `awk`.

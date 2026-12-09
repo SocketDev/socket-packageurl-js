@@ -30,29 +30,7 @@ SOFTWARE.
  * @file URL conversion utilities for converting Package URLs to repository and
  *   download URLs.
  */
-import {
-  ArrayPrototypeFilter,
-  ArrayPrototypeJoin,
-  ArrayPrototypeSlice,
-} from '@socketsecurity/lib/primordials/array'
-import { MapCtor, SetCtor } from '@socketsecurity/lib/primordials/map-set'
-import {
-  decodeURIComponent as GlobalDecodeUriComponent,
-  encodeURIComponent as GlobalEncodeUriComponent,
-} from '@socketsecurity/lib/primordials/globals'
-import { ObjectFreeze } from '@socketsecurity/lib/primordials/object'
-import { RegExpPrototypeExec } from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeEndsWith,
-  StringPrototypeIndexOf,
-  StringPrototypeLastIndexOf,
-  StringPrototypeReplace,
-  StringPrototypeSlice,
-  StringPrototypeSplit,
-  StringPrototypeStartsWith,
-} from '@socketsecurity/lib/primordials/string'
-import { URLCtor } from '@socketsecurity/lib/primordials/url'
+import { ArrayPrototypeFilter, ArrayPrototypeJoin, ArrayPrototypeSlice, MapCtor, ObjectFreeze, RegExpPrototypeExec, SetCtor, StringPrototypeCharCodeAt, StringPrototypeEndsWith, StringPrototypeIndexOf, StringPrototypeLastIndexOf, StringPrototypeReplace, StringPrototypeSlice, StringPrototypeSplit, StringPrototypeStartsWith, URLCtor, decodeURIComponent as GlobalDecodeUriComponent, encodeURIComponent as GlobalEncodeUriComponent } from './primordials.mjs'
 
 import {
   decodeGolangProxyPath,

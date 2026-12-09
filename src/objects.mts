@@ -4,20 +4,9 @@
  */
 
 import { LOOP_SENTINEL } from './constants.mjs'
-import { ArrayIsArray } from '@socketsecurity/lib/primordials/array'
-import { ErrorCtor } from '@socketsecurity/lib/primordials/error'
-import { WeakSetCtor } from '@socketsecurity/lib/primordials/map-set'
-import {
-  ObjectFreeze,
-  ObjectIsFrozen,
-} from '@socketsecurity/lib/primordials/object'
-import { ReflectOwnKeys } from '@socketsecurity/lib/primordials/reflect'
+import { ArrayIsArray } from './primordials.mjs'
+import { ErrorCtor, ObjectFreeze, ObjectIsFrozen, ReflectOwnKeys, WeakSetCtor } from './primordials.mjs'
 
-/**
- * Check if value is a non-null object. Inlined to avoid importing
- * `@socketsecurity/lib/objects` which transitively pulls in `sorts` → `semver`
- * → `npm-pack` (2.5 MB).
- */
 export function isObject(
   value: unknown,
 ): value is { [key: PropertyKey]: unknown } {
