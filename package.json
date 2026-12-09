@@ -126,6 +126,5 @@
     "protobufjs": false,
     "puppeteer": false,
     "ssh2": false
-  },
-  "packageManager": "pnpm@12.28.0"
+  }
 }
