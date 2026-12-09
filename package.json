@@ -106,12 +106,12 @@
     "packageManager": [
       {
         "name": "npm",
-        "version": "^11.19.0 || >=12.0.2",
+        "version": ">=11.20.0",
         "onFail": "error"
       },
       {
         "name": "pnpm",
-        "version": ">=12.12.0",
+        "version": ">=12.23.0",
         "onFail": "error"
       }
     ]
@@ -119,13 +119,12 @@
   "engines": {
     "node": ">=18.20.8",
     "npm": ">=10.8.2",
-    "pnpm": ">=12.12.0"
+    "pnpm": ">=12.23.0"
   },
   "allowScripts": {
     "cpu-features": false,
     "protobufjs": false,
     "puppeteer": false,
     "ssh2": false
-  },
-  "packageManager": "pnpm@12.23.0"
+  }
 }

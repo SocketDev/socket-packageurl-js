@@ -197,11 +197,7 @@ allowBuilds:
   # @swc/core native binding — vitiate's coverage-guided fuzz lane.
   '@swc/core': true
 
-# pnpm 11's packageManager-version-check failure policy. `warn` lets the
-# install proceed with a mismatched pnpm (emitting a warning) rather than
-# hard-failing. `error` is the default when the field is absent — socket-lib
-# under a dev pnpm that differed from the `packageManager` pin. `warn` keeps
-# the pin informational without blocking CI or local dev.
+# Warn on a package-manager mismatch during local development.
 pmOnFail: warn
 autoDedupe: true
 savePrefix: ''
