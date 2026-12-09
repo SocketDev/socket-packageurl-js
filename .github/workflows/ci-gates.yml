@@ -47,18 +47,18 @@ jobs:
       - name: Build and check
         run: pnpm run check
 
+      - name: Run tests with coverage
+        if: runner.os == 'Linux'
+        run: pnpm run cover
+
       - name: Run tests
+        if: runner.os != 'Linux'
         run: pnpm test
+
+      - name: Install Node 18.20.8
+        if: runner.os == 'Linux'
+        run: bash scripts/setup/minimum-node.sh
 
       - name: Verify exports on Node 18.20.8
         if: runner.os == 'Linux'
-        run: |
-          dir=$(mktemp -d)
-          version=18.20.8
-          archive=node-v$version-linux-x64.tar.xz
-          url=https://nodejs.org/dist/v$version
-          curl -fsSL "$url/SHASUMS256.txt" -o "$dir/SHASUMS256.txt"
-          curl -fsSL "$url/$archive" -o "$dir/$archive"
-          (cd "$dir" && awk -v file="$archive" '$2 == file { print; found++ } END { if (found != 1) exit 1 }' SHASUMS256.txt | sha256sum -c -)
-          tar -xJf "$dir/$archive" -C "$dir"
-          "$dir/${archive%.tar.xz}/bin/node" --test test/integration/minimum-node.test.mjs
+        run: '"$PACKAGEURL_MINIMUM_NODE" --test test/integration/minimum-node.test.mjs'

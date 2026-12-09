@@ -1,7 +1,6 @@
 # @socketregistry/packageurl-js
 
-<a href="https://socket.dev/npm/package/@socketregistry/packageurl-js"><img src="https://badge.socket.dev/npm/package/@socketregistry/packageurl-js" alt="Socket Badge" height="20"></a>
-<picture><img src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/coverage.svg?v=4b7ce6d0e5bf" height="20" alt="Coverage" /></picture>
+<a href="https://socket.dev/npm/package/@socketregistry/packageurl-js"><img src="https://badge.socket.dev/npm/package/@socketregistry/packageurl-js" alt="Socket Badge" height="20"></a> <!-- coverage-badge:start --><picture><img src="https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/coverage.svg?v=66258ab9f3b4" height="20" alt="Coverage" /></picture><!-- coverage-badge:end -->
 
 [![Follow @SocketSecurity](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/badge-follow-x.svg)](https://twitter.com/SocketSecurity)
 [![Follow @socket.dev on Bluesky](https://raw.githubusercontent.com/SocketDev/socket-packageurl-js/HEAD/assets/badge-follow-bluesky.svg)](https://bsky.app/profile/socket.dev)
@@ -320,6 +319,8 @@ PURL_Type.PYPI // 'pypi'
 pnpm install --frozen-lockfile
 pnpm run check
 pnpm test
+pnpm run cover
+pnpm run coverage:badge
 ```
 
 </details>
