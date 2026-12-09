@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.7.1](https://github.com/SocketDev/socket-packageurl-js/releases/tag/v1.7.1) - 2026-12-09
+
+- Fix package loading and qualifier sorting on Node 18, where `Array.prototype.toSorted` is unavailable.
+
 ## [1.6.0](https://github.com/SocketDev/socket-packageurl-js/releases/tag/v1.6.0) - 2026-10-08
 
 ### Fixed
