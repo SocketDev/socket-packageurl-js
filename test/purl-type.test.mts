@@ -35,19 +35,14 @@ describe('purl-type edge cases', () => {
 })
 
 describe('maven namespace slash validation', () => {
-  it('returns false (non-throwing) when maven namespace contains a slash', () => {
+  it('returns false by default when a Maven namespace contains a slash', () => {
     expect(
-      PurlTypeT['maven']!.validate(
-        {
-          type: 'maven',
-          namespace: 'org.apache/commons',
-          name: 'commons-lang3',
-          version: '3.12.0',
-          qualifiers: undefined,
-          subpath: undefined,
-        },
-        { throws: false },
-      ),
+      PurlTypeT['maven']!.validate({
+        type: 'maven',
+        namespace: 'org.apache/commons',
+        name: 'commons-lang3',
+        version: '3.12.0',
+      }),
     ).toBe(false)
   })
 
@@ -65,5 +60,43 @@ describe('maven namespace slash validation', () => {
         { throws: true },
       ),
     ).toThrow(PurlError)
+  })
+})
+
+describe('ecosystem validators with default options', () => {
+  it.each([
+    [
+      'conan',
+      'a channel without a namespace',
+      { name: 'zlib', qualifiers: { channel: 'stable' } },
+    ],
+    ['cran', 'a missing version', { name: 'ggplot2' }],
+    ['swift', 'a missing namespace', { name: 'swift-nio', version: '2.0.0' }],
+    ['swid', 'a missing tag_id qualifier', { name: 'example' }],
+    ['vscode-extension', 'a missing publisher', { name: 'python' }],
+    ['cocoapods', 'a plus sign in the pod name', { name: 'Example+Kit' }],
+    ['pub', 'an uppercase package name', { name: 'Example' }],
+  ] satisfies Array<[string, string, PurlObject]>)(
+    '%s reports %s as invalid without throwing',
+    (type, _scenario, input) => {
+      expect(PurlTypeT[type]!.validate({ ...input, type })).toBe(false)
+    },
+  )
+
+  it.each([
+    ['cargo', 'serde'],
+    ['conda', 'numpy'],
+    ['gem', 'rails'],
+    ['hackage', 'aeson'],
+    ['mlflow', 'classifier'],
+    ['nuget', 'Newtonsoft.Json'],
+    ['oci', 'busybox'],
+    ['opam', 'ocaml'],
+    ['otp', 'kernel'],
+    ['vcpkg', 'zlib'],
+  ])('%s rejects a namespace by default', (type, name) => {
+    expect(
+      PurlTypeT[type]!.validate({ type, name, namespace: 'example' }),
+    ).toBe(false)
   })
 })

@@ -1,0 +1,174 @@
+name: 'publish: npm'
+run-name: 'publish: npm'
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'release-pr opens the version bump PR. publish stages the merged release preparation.'
+        type: choice
+        default: publish
+        options:
+          - publish
+          - release-pr
+      release-as:
+        description: 'release-pr only. Choose major, minor, or patch to override the derived bump.'
+        type: string
+        default: ''
+      dry-run:
+        description: Preview the version bump or verify the package tarball without writing
+        type: boolean
+        default: true
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.repository }}-${{ inputs.dry-run }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    if: ${{ inputs.dry-run && inputs.mode == 'publish' }}
+    name: Verify release tarball
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "$REPOSITORY_URL"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\r\n')
+          git -c "http.extraHeader=AUTHORIZATION: basic $auth" fetch --tags origin "+refs/heads/$DEFAULT_BRANCH:refs/remotes/origin/$DEFAULT_BRANCH" "$CHECKOUT_REF"
+          git checkout --quiet --detach "$CHECKOUT_REF"
+      - name: Install release toolchain
+        run: bash scripts/setup/release-tools.sh
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run repo:check && pnpm run cover
+      - name: Install Node 18.20.8
+        run: bash scripts/setup/minimum-node.sh
+      - run: pnpm run check:package-artifact
+
+  preview-release-pr:
+    permissions:
+      contents: read
+      pull-requests: read
+    if: ${{ inputs.dry-run && inputs.mode == 'release-pr' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "$REPOSITORY_URL"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\r\n')
+          git -c "http.extraHeader=AUTHORIZATION: basic $auth" fetch --tags origin "+refs/heads/$DEFAULT_BRANCH:refs/remotes/origin/$DEFAULT_BRANCH" "$CHECKOUT_REF"
+          git checkout --quiet --detach "$CHECKOUT_REF"
+      - name: Install release toolchain
+        run: bash scripts/setup/release-tools.sh
+      - name: Preview the release version
+        env:
+          RELEASE_MODE: release-pr
+          DRY_RUN: 'true'
+          RELEASE_AS: ${{ inputs.release-as }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/npm/prepare.mts
+
+  publish:
+    if: ${{ inputs.dry-run == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    name: Prepare or stage npm release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: publish-npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out source
+        env:
+          CHECKOUT_REF: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "$REPOSITORY_URL"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\r\n')
+          git -c "http.extraHeader=AUTHORIZATION: basic $auth" fetch --tags origin "+refs/heads/$DEFAULT_BRANCH:refs/remotes/origin/$DEFAULT_BRANCH" "$CHECKOUT_REF"
+          git checkout --quiet --detach "$CHECKOUT_REF"
+      - name: Install release toolchain
+        run: bash scripts/setup/release-tools.sh
+      - name: Mint release App token
+        id: release-app
+        env:
+          CLIENT_ID: ${{ secrets.SOCKET_RELEASE_CLIENT_ID || vars.SOCKET_RELEASE_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
+          OWNER: ${{ github.repository_owner }}
+          REPOSITORIES: ${{ github.event.repository.name }}
+          PERMISSIONS: '{"contents":"write"}'
+        run: node scripts/npm/mint-app-token.mjs
+      - name: Mint pr App token
+        id: pr-app
+        env:
+          CLIENT_ID: ${{ secrets.SOCKET_PR_CLIENT_ID || vars.SOCKET_PR_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.SOCKET_PR_APP_PRIVATE_KEY }}
+          OWNER: ${{ github.repository_owner }}
+          REPOSITORIES: ${{ github.event.repository.name }}
+          PERMISSIONS: '{"contents":"read","pull_requests":"write"}'
+        run: node scripts/npm/mint-app-token.mjs
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Prepare signed release pull request or select merged release
+        id: preparation
+        env:
+          RELEASE_MODE: ${{ inputs.mode }}
+          RELEASE_AS: ${{ inputs.release-as }}
+          DRY_RUN: 'false'
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ steps.release-app.outputs.token }}
+          PR_TOKEN: ${{ steps.pr-app.outputs.token }}
+          PR_APP_SLUG: ${{ steps.pr-app.outputs.slug }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/npm/prepare.mts
+      - name: Validate package version and release ref
+        if: ${{ inputs.mode == 'publish' && steps.preparation.outputs.should-stage == 'true' }}
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REF: ${{ github.ref }}
+        run: node scripts/npm/validate.mts
+      - name: Verify package
+        if: ${{ inputs.mode == 'publish' && steps.preparation.outputs.should-stage == 'true' }}
+        run: pnpm run repo:check && pnpm run cover
+      - name: Install Node 18.20.8
+        if: ${{ steps.preparation.outputs.should-stage == 'true' }}
+        run: bash scripts/setup/minimum-node.sh
+      - name: Pack and verify the release tarball
+        id: pack
+        if: ${{ steps.preparation.outputs.should-stage == 'true' }}
+        run: node scripts/npm/publish.mts --pack
+      - name: Reserve the immutable version tag
+        if: ${{ steps.preparation.outputs.should-stage == 'true' }}
+        env:
+          GH_TOKEN: ${{ steps.release-app.outputs.token }}
+          VERSION: ${{ steps.preparation.outputs.version }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$GITHUB_SHA"
+      - name: Stage package with npm provenance
+        if: ${{ inputs.mode == 'publish' && steps.preparation.outputs.should-stage == 'true' }}
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          VERIFIED_TARBALL: ${{ steps.pack.outputs.tarball }}
+        run: node scripts/npm/publish.mts

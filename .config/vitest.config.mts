@@ -1,6 +1,8 @@
 import path from 'node:path'
 import { defineConfig } from 'vitest/config'
 
+import coveragePolicy from './cover.json' with { type: 'json' }
+
 export default defineConfig({
   root: path.resolve(import.meta.dirname, '..'),
   test: {
@@ -11,7 +13,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.mts'],
-      reporter: ['text', 'json-summary'],
+      reporter: ['text', 'json', 'json-summary'],
+      thresholds: coveragePolicy.thresholds,
     },
   },
 })

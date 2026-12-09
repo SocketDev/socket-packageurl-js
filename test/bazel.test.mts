@@ -48,8 +48,8 @@ describe('bazel', () => {
     expect(purl.toString()).toBe('pkg:bazel/Curl@8.8.0.bcr.1')
   })
 
-  it('should return false when validation fails without throws', () => {
+  it('returns false for a missing version by default', () => {
     const invalidPurl = { name: 'rules_go', type: 'bazel' }
-    expect(validateBazel(invalidPurl, { throws: false })).toBe(false)
+    expect(validateBazel(invalidPurl)).toBe(false)
   })
 })
