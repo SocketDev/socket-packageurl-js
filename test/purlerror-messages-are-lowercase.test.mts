@@ -1,5 +1,5 @@
 /**
- * @file Tests for scripts/repo/check/purlerror-messages-are-lowercase.mts
+ * @file Tests for scripts/check/purlerror-messages-are-lowercase.mts
  *   Covers both arms (compliant passes, violation detected) for every exported
  *   function, ensuring the check is self-consistent.
  */
@@ -10,18 +10,16 @@ import process from 'node:process'
 
 import { describe, expect, it } from 'vitest'
 
-import { REPO_ROOT } from '../scripts/fleet/paths.mts'
+import { REPO_ROOT } from '../scripts/paths.mts'
 import {
   checkMessageShape,
   collectSourceFiles,
   extractFirstStringArg,
   scanFile,
   scanSrc,
-} from '../scripts/repo/check/purlerror-messages-are-lowercase.mts'
-import { getDefaultLogger } from '@socketsecurity/lib-stable/logger/default'
-import { safeDeleteSync } from '@socketsecurity/lib-stable/fs/safe'
+} from '../scripts/check/purlerror-messages-are-lowercase.mts'
+import { safeDeleteSync } from '../scripts/utils/files.mts'
 
-const logger = getDefaultLogger()
 
 // ---------------------------------------------------------------------------
 // checkMessageShape
@@ -212,7 +210,7 @@ describe('scanSrc integration', () => {
     const violations = scanSrc(REPO_ROOT)
     if (violations.length) {
       for (const v of violations) {
-        logger.fail(`  ${v.file}:${v.line} "${v.message}" — ${v.reason}`)
+        console.error(`  ${v.file}:${v.line} "${v.message}" — ${v.reason}`)
       }
     }
     expect(violations).toHaveLength(0)

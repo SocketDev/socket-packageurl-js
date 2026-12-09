@@ -7,22 +7,7 @@
  *   instances or PURL strings.
  */
 
-import { ErrorCtor } from '@socketsecurity/lib/primordials/error'
-import { MapCtor } from '@socketsecurity/lib/primordials/map-set'
-import {
-  RegExpCtor,
-  RegExpPrototypeTest,
-} from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeIncludes,
-  StringPrototypeIndexOf,
-  StringPrototypeLastIndexOf,
-  StringPrototypeReplace,
-  StringPrototypeSlice,
-  StringPrototypeStartsWith,
-  StringPrototypeToLowerCase,
-} from '@socketsecurity/lib/primordials/string'
+import { ErrorCtor, MapCtor, RegExpCtor, RegExpPrototypeTest, StringPrototypeCharCodeAt, StringPrototypeIncludes, StringPrototypeIndexOf, StringPrototypeLastIndexOf, StringPrototypeReplace, StringPrototypeSlice, StringPrototypeStartsWith, StringPrototypeToLowerCase } from './primordials.mjs'
 
 import type { PackageURL } from './package-url.mjs'
 

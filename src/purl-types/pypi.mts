@@ -4,10 +4,10 @@
  */
 
 import { errorMessage } from '../error.mjs'
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
+import { StringPrototypeIncludes } from '../primordials.mjs'
 import {
   lowerName,
   lowerNamespace,
@@ -48,8 +48,7 @@ export function normalize(purl: PurlObject): PurlObject {
  * package metadata.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -60,11 +59,6 @@ export function normalize(purl: PurlObject): PurlObject {
  *   // Validate specific version
  *   const result = await pypiExists('django', { version: '4.2.0' })
  *   // -> { exists: true, latestVersion: '5.0.0' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'pypi' })
- *   const result = await pypiExists('requests', { cache })
  *
  *   // Non-existent package
  *   const result = await pypiExists('this-package-does-not-exist')

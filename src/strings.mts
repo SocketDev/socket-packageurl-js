@@ -7,16 +7,7 @@
  *   detection, semver validation, locale comparison, and character
  *   replacement.
  */
-import { NumberPrototypeToString } from '@socketsecurity/lib/primordials/number'
-import { RegExpPrototypeTest } from '@socketsecurity/lib/primordials/regexp'
-import {
-  StringFromCharCode,
-  StringPrototypeCharCodeAt,
-  StringPrototypeIndexOf,
-  StringPrototypePadStart,
-  StringPrototypeSlice,
-  StringPrototypeToLowerCase,
-} from '@socketsecurity/lib/primordials/string'
+import { NumberPrototypeToString, RegExpPrototypeTest, StringFromCharCode, StringPrototypeCharCodeAt, StringPrototypeIndexOf, StringPrototypePadStart, StringPrototypeSlice, StringPrototypeToLowerCase } from './primordials.mjs'
 
 /**
  * Check if string contains only whitespace characters.

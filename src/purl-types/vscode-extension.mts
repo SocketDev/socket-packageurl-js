@@ -5,12 +5,11 @@
  *   `namespace` is the publisher name, and the `name` is the extension name.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage, PurlError } from '../error.mjs'
-import { ArrayPrototypeSome } from '@socketsecurity/lib/primordials/array'
-import { JSONStringify } from '@socketsecurity/lib/primordials/json'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeSome } from '../primordials.mjs'
+import { JSONStringify, StringPrototypeIncludes } from '../primordials.mjs'
 import {
   isSemverString,
   lowerName,
@@ -71,8 +70,7 @@ export function normalize(purl: PurlObject): PurlObject {
  * **Note:** VS Marketplace requires specific headers for API access.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -88,14 +86,6 @@ export function normalize(purl: PurlObject): PurlObject {
  *     version: '2.4.0',
  *   })
  *   // -> { exists: true, latestVersion: '2.4.2' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'vscode' })
- *   const result = await vscodeExtensionExists('vscode-eslint', {
- *     namespace: 'dbaeumer',
- *     cache,
- *   })
  *
  *   // Non-existent extension
  *   const result = await vscodeExtensionExists('non-existent', {
@@ -222,9 +212,6 @@ export async function vscodeExtensionExists(
       // IMPORTANT: `httpJson()` throws on non-2xx responses, so we cannot inspect
       // `response.status` directly. We rely on the error message containing `"404"`
       // to distinguish "not found" from other HTTP errors.
-      // This depends on `@socketsecurity/lib`'s error message format:
-      // `"HTTP 404: Not Found"` or similar containing the status code.
-      // If upstream changes error format, this string matching may break.
       return {
         exists: false,
         error: StringPrototypeIncludes(error, '404')

@@ -1,4 +1,4 @@
-import type { TtlCache } from '@socketsecurity/lib/cache/ttl/types'
+import type { TtlCache } from '../../src/cache.mjs'
 
 /**
  * Create a minimal mock TtlCache for testing. Only implements get/set methods

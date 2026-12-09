@@ -30,14 +30,14 @@ import {
   PURL_SPEC_FIXTURE_DIR,
   PURL_SPEC_RULES_PATH,
   PURL_TEST_DATA_GLOB,
-} from '../scripts/repo/paths.mts'
-import { evaluatePurlCase } from '../scripts/repo/purl-spec/evaluate.mts'
-import { loadPurlSpecCases } from '../scripts/repo/purl-spec/load.mts'
-import { readPurlSpecSuite } from '../scripts/repo/purl-spec/read.mts'
+} from '../scripts/paths.mts'
+import { evaluatePurlCase } from '../scripts/purl-spec/evaluate.mts'
+import { loadPurlSpecCases } from '../scripts/purl-spec/load.mts'
+import { readPurlSpecSuite } from '../scripts/purl-spec/read.mts'
 import {
   applyPurlRuleCorrections,
   readPurlRuleCorrections,
-} from '../scripts/repo/purl-spec/rules.mts'
+} from '../scripts/purl-spec/rules.mts'
 
 describe('PackageURL published purl-spec rules', async () => {
   const cases = await loadPurlSpecCases(PURL_SPEC_FIXTURE_DIR)

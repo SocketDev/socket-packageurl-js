@@ -1,9 +1,4 @@
-import { ObjectFreeze } from '@socketsecurity/lib/primordials/object'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeSlice,
-  StringPrototypeToLowerCase,
-} from '@socketsecurity/lib/primordials/string'
+import { ObjectFreeze, StringPrototypeCharCodeAt, StringPrototypeSlice, StringPrototypeToLowerCase } from './primordials.mjs'
 
 /**
  * @file Custom `PurlError` class for Package URL parsing and validation errors.

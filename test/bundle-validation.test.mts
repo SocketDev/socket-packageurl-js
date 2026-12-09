@@ -7,10 +7,8 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { getDefaultLogger } from '@socketsecurity/lib/logger/default'
 import { describe, expect, it } from 'vitest'
 
-const logger = getDefaultLogger()
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const packagePath = path.resolve(__dirname, '..')
@@ -121,9 +119,9 @@ describe('Bundle validation', () => {
     const result = hasAbsolutePaths(content)
 
     if (result.hasIssue) {
-      logger.fail('Found absolute paths in bundle:')
+      console.error('Found absolute paths in bundle:')
       for (const match of result.matches) {
-        logger.fail(`  - ${match}`)
+        console.error(`  - ${match}`)
       }
     }
 
@@ -139,9 +137,9 @@ describe('Bundle validation', () => {
     const result = await checkBundledDependencies(content)
 
     if (!result.hasNoBundledDeps) {
-      logger.fail('Found bundled dependencies (should be external):')
+      console.error('Found bundled dependencies (should be external):')
       for (const dep of result.bundledDeps) {
-        logger.fail(`  - ${dep}`)
+        console.error(`  - ${dep}`)
       }
     }
 

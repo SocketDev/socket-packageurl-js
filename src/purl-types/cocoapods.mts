@@ -3,15 +3,11 @@
  *   https://github.com/package-url/purl-spec/blob/main/types-doc/cocoapods-definition.md.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage, PurlError } from '../error.mjs'
-import { ArrayPrototypeSome } from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeIncludes,
-} from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeSome } from '../primordials.mjs'
+import { StringPrototypeCharCodeAt, StringPrototypeIncludes, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import { validateNoInjectionByType } from '../validate.mjs'
 
 import type { ExistsOptions, ExistsResult } from './npm.mjs'

@@ -25,11 +25,11 @@ SOFTWARE.
  *   fluent API.
  */
 import { PackageURL } from './package-url.mjs'
-import { ArrayPrototypeMap } from '@socketsecurity/lib/primordials/array'
+import { ArrayPrototypeMap } from './primordials.mjs'
 import {
   ObjectEntries,
   ObjectFromEntries,
-} from '@socketsecurity/lib/primordials/object'
+} from './primordials.mjs'
 import {
   bitbucket,
   cargo,

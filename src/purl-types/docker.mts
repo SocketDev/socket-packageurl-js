@@ -4,10 +4,10 @@
  */
 
 import { errorMessage } from '../error.mjs'
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
+import { StringPrototypeIncludes } from '../primordials.mjs'
 import { lowerName, lowerNamespace } from '../strings.mjs'
 import { validateNoInjectionByType } from '../validate.mjs'
 
@@ -47,8 +47,7 @@ export type DockerExistsOptions = ExistsOptions & {
  * **Note:** Docker Hub has rate limits for unauthenticated requests.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -66,11 +65,6 @@ export type DockerExistsOptions = ExistsOptions & {
  *     version: '1.25.3',
  *   })
  *   // -> { exists: true, latestVersion: 'latest' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'docker' })
- *   const result = await dockerExists('nginx', { namespace: 'library', cache })
  *
  *   // Non-existent image
  *   const result = await dockerExists('this-image-does-not-exist', {

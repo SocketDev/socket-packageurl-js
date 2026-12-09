@@ -1,4 +1,3 @@
-import { getDefaultLogger } from '@socketsecurity/lib/logger/default'
 import { describe, expect, it } from 'vitest'
 import { createMatcher, matchesPurl } from '../src/index.mjs'
 import { createTestPurl } from './fixture/purl.mjs'
@@ -8,7 +7,6 @@ import { createTestPurl } from './fixture/purl.mjs'
  *   for type, namespace, name, and version components.
  */
 
-const logger = getDefaultLogger()
 
 describe('matches', () => {
   describe('exact matching', () => {
@@ -424,9 +422,9 @@ describe('createMatcher', () => {
 
       // createMatcher should be faster (though timing can vary)
       // We don't assert timing to avoid flaky tests, but log for informational purposes
-      logger.log(`createMatcher time: ${matcherTime.toFixed(3)}ms`)
-      logger.log(`matchesPurl() time: ${matchesTime.toFixed(3)}ms`)
-      logger.log(`Speedup: ${(matchesTime / matcherTime).toFixed(2)}x faster`)
+      console.log(`createMatcher time: ${matcherTime.toFixed(3)}ms`)
+      console.log(`matchesPurl() time: ${matchesTime.toFixed(3)}ms`)
+      console.log(`Speedup: ${(matchesTime / matcherTime).toFixed(2)}x faster`)
     })
   })
 

@@ -3,7 +3,7 @@
  *   https://github.com/package-url/purl-spec/blob/main/PURL-TYPES.rst#huggingface.
  */
 
-import { RegExpPrototypeTest } from '@socketsecurity/lib/primordials/regexp'
+import { RegExpPrototypeTest } from '../primordials.mjs'
 
 import { PurlError } from '../error.mjs'
 import { lowerVersion } from '../strings.mjs'

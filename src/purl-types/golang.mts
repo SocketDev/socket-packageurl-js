@@ -29,20 +29,11 @@
  *   protocol provenance.
  */
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { errorMessage, PurlError } from '../error.mjs'
-import { ArrayPrototypeJoin } from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import {
-  StringPrototypeCharCodeAt,
-  StringPrototypeIncludes,
-  StringPrototypeReplace,
-  StringPrototypeSlice,
-  StringPrototypeSplit,
-  StringPrototypeToLowerCase,
-  StringPrototypeToUpperCase,
-} from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeJoin } from '../primordials.mjs'
+import { StringPrototypeCharCodeAt, StringPrototypeIncludes, StringPrototypeReplace, StringPrototypeSlice, StringPrototypeSplit, StringPrototypeToLowerCase, StringPrototypeToUpperCase, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import { isSemverString } from '../strings.mjs'
 import { validateNoInjectionByType } from '../validate.mjs'
 

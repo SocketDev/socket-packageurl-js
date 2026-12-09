@@ -4,11 +4,10 @@
  */
 
 import { errorMessage } from '../error.mjs'
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
-import { ArrayPrototypeIncludes } from '@socketsecurity/lib/primordials/array'
-import { encodeURIComponent as GlobalEncodeUriComponent } from '@socketsecurity/lib/primordials/globals'
-import { StringPrototypeIncludes } from '@socketsecurity/lib/primordials/string'
+import { ArrayPrototypeIncludes } from '../primordials.mjs'
+import { StringPrototypeIncludes, encodeURIComponent as GlobalEncodeUriComponent } from '../primordials.mjs'
 import { lowerName } from '../strings.mjs'
 import { validateEmptyByType, validateNoInjectionByType } from '../validate.mjs'
 
@@ -49,8 +48,7 @@ export type CondaExistsOptions = ExistsOptions & {
  * other channels like `'defaults'`, `'anaconda'`, etc.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -65,11 +63,6 @@ export type CondaExistsOptions = ExistsOptions & {
  *   // Validate specific version
  *   const result = await condaExists('pandas', { version: '2.1.4' })
  *   // -> { exists: true, latestVersion: '2.2.0' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'conda' })
- *   const result = await condaExists('numpy', { cache })
  *
  *   // Non-existent package
  *   const result = await condaExists('this-package-does-not-exist')

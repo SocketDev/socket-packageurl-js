@@ -1,5 +1,5 @@
 /**
- * @file Tests for scripts/repo/check/dist-entries-are-requirable.mts. Covers
+ * @file Tests for scripts/check/dist-entries-are-requirable.mts. Covers
  *   both arms of every exported function: runtime-target collection from an
  *   exports map, child-process load probing of good and crashing modules, and
  *   the full runCheck pass over this repo's real built dist.
@@ -10,14 +10,14 @@ import path from 'node:path'
 
 import { afterAll, describe, expect, it } from 'vitest'
 
-import { safeDelete } from '@socketsecurity/lib-stable/fs/safe'
+import { safeDelete } from '../scripts/utils/files.mts'
 
-import { REPO_ROOT } from '../scripts/fleet/paths.mts'
+import { REPO_ROOT } from '../scripts/paths.mts'
 import {
   collectRuntimeTargets,
   probeEntry,
   runCheck,
-} from '../scripts/repo/check/dist-entries-are-requirable.mts'
+} from '../scripts/check/dist-entries-are-requirable.mts'
 
 const tmpDirs: string[] = []
 
@@ -92,9 +92,9 @@ describe('collectRuntimeTargets', () => {
 })
 
 describe('probeEntry', () => {
-  it('passes for a module that loads cleanly', () => {
+  it('loads a module whose path contains spaces and URL characters', () => {
     const dir = makeTmpDir()
-    const file = path.join(dir, 'ok.js')
+    const file = path.join(dir, 'ok #1 %.js')
     writeFileSync(file, 'module.exports = { ok: true }\n')
     expect(probeEntry(file)).toEqual([])
   })

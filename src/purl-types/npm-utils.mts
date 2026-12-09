@@ -5,23 +5,15 @@
  */
 import { builtinModules } from 'node:module'
 
-import { httpJson } from '@socketsecurity/lib/http-request'
+import { httpJson } from '../http-json.mjs'
 
 import { encodeComponent } from '../encode.mjs'
 import { errorMessage } from '../error.mjs'
-import { ErrorCtor } from '@socketsecurity/lib/primordials/error'
-import { SetCtor } from '@socketsecurity/lib/primordials/map-set'
-import {
-  StringPrototypeIncludes,
-  StringPrototypeIndexOf,
-  StringPrototypeReplace,
-  StringPrototypeSlice,
-  StringPrototypeStartsWith,
-  StringPrototypeToLowerCase,
-} from '@socketsecurity/lib/primordials/string'
+import { ErrorCtor } from '../primordials.mjs'
+import { SetCtor, StringPrototypeIncludes, StringPrototypeIndexOf, StringPrototypeReplace, StringPrototypeSlice, StringPrototypeStartsWith, StringPrototypeToLowerCase } from '../primordials.mjs'
 import { isBlank, lowerName, lowerNamespace } from '../strings.mjs'
 
-import type { TtlCache } from '@socketsecurity/lib/cache/ttl/types'
+import type { TtlCache } from '../cache.mjs'
 
 export interface PurlObject {
   name: string
@@ -48,18 +40,6 @@ export type ExistsOptions = {
   /**
    * Optional TTL cache instance for caching registry responses. If provided,
    * responses will be cached with configured TTL.
-   *
-   * @example
-   *   ;```typescript
-   *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
-   *   import { npmExists } from '@socketregistry/packageurl-js'
-   *
-   *   const cache = createTtlCache({
-   *     ttl: 5 * 60 * 1000,
-   *     prefix: 'npm-registry',
-   *   })
-   *   const result = await npmExists('lodash', { cache })
-   *   ```
    */
   cache?: TtlCache | undefined
   /**
@@ -184,8 +164,7 @@ export function normalize(purl: PurlObject): PurlObject {
  * version from `dist-tags`.
  *
  * **Caching:** Responses can be cached using a TTL cache to reduce registry
- * requests. Pass `{ cache }` option with a cache instance from
- * `createTtlCache()`.
+ * requests. Pass a cache instance in the `cache` option.
  *
  * @example
  *   ;```typescript
@@ -200,11 +179,6 @@ export function normalize(purl: PurlObject): PurlObject {
  *   // Validate specific version
  *   const result = await npmExists('lodash', { version: '4.17.21' })
  *   // -> { exists: true, latestVersion: '4.17.21' }
- *
- *   // With caching
- *   import { createTtlCache } from '@socketsecurity/lib/cache/ttl/store'
- *   const cache = createTtlCache({ ttl: 5 * 60 * 1000, prefix: 'npm' })
- *   const result = await npmExists('lodash', { cache })
  *
  *   // Non-existent package
  *   const result = await npmExists('this-package-does-not-exist')
