@@ -21,8 +21,26 @@ const npmDataPath = path.join(dataPath, 'npm')
 const npmBuiltinNamesJsonPath = path.join(npmDataPath, 'builtin-names.json')
 const npmLegacyNamesJsonPath = path.join(npmDataPath, 'legacy-names.json')
 
+export async function hasNpmRegistryEntry(name: string): Promise<boolean> {
+  if (!name || name === '.' || name === '..') return false
+  // Check the package document so a missing dist-tag cannot drop a name.
+  const response = await fetch(
+    `https://registry.npmjs.org/${encodeURIComponent(name)}`,
+    {
+      headers: { accept: 'application/vnd.npm.install-v1+json' },
+      signal: AbortSignal.timeout(30_000),
+    },
+  )
+  await response.body?.cancel()
+  if (response.status === 404) return false
+  if (!response.ok)
+    throw new Error(
+      `npm registry returned HTTP ${response.status} for ${name}.`,
+    )
+  return true
+}
+
 export async function updateNpmData(): Promise<void> {
-  const { default: pacote } = await import('pacote')
   const next = '25.0.0'
   const naturalCompare = new Intl.Collator('en', { numeric: true }).compare
   const nodeVersion: string = process.version.slice(1)
@@ -90,12 +108,10 @@ export async function updateNpmData(): Promise<void> {
   const invalidNames: string[] = []
   for (let index = 0, { length } = rawLegacyNames; index < length; index += 3) {
     const batch = rawLegacyNames.slice(index, index + 3)
-    const available = await Promise.allSettled(
-      batch.map(name => pacote.manifest(`${name}@latest`)),
-    )
-    for (const [offset, result] of available.entries()) {
+    const available = await Promise.all(batch.map(hasNpmRegistryEntry))
+    for (const [offset, exists] of available.entries()) {
       const name = batch[offset]!
-      if (result.status === 'fulfilled') legacyNames.push(name)
+      if (exists) legacyNames.push(name)
       else invalidNames.push(name)
     }
   }
