@@ -1,13 +1,11 @@
 import { parseArgs } from 'node:util'
 
-export function parseBuildFlags() {
-  // Parse arguments
+import { getScriptArgs } from './cli.mts'
+
+export function parseBuildFlags(argv?: readonly string[]) {
   const { values: parsed } = parseArgs({
+    args: [...getScriptArgs({ argv })],
     options: {
-      help: {
-        type: 'boolean',
-        default: false,
-      },
       src: {
         type: 'boolean',
         default: false,
@@ -17,10 +15,6 @@ export function parseBuildFlags() {
         default: false,
       },
       watch: {
-        type: 'boolean',
-        default: false,
-      },
-      needed: {
         type: 'boolean',
         default: false,
       },
@@ -36,24 +30,16 @@ export function parseBuildFlags() {
         type: 'boolean',
         default: false,
       },
-      verbose: {
-        type: 'boolean',
-        default: false,
-      },
     },
     allowPositionals: false,
-    strict: false,
   })
   return {
     __proto__: null,
-    help: Boolean(parsed.help),
     src: Boolean(parsed.src),
     types: Boolean(parsed.types),
     watch: Boolean(parsed.watch),
-    needed: Boolean(parsed.needed),
     analyze: Boolean(parsed.analyze),
     silent: Boolean(parsed.silent),
     quiet: Boolean(parsed.quiet),
-    verbose: Boolean(parsed.verbose),
   }
 }

@@ -135,7 +135,7 @@ Every step runs independently too:
 
 | Command               | What                                                                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm build`          | Compile `src/` → `dist/` (esbuild). `pnpm build --watch` for dev.                                                        |
+| `pnpm build`          | Build bundles and types with Rolldown. `pnpm build --watch` for dev.                                                        |
 | `pnpm type`           | Strict TypeScript check, no emit.                                                                                        |
 | `pnpm lint`           | oxlint.                                                                                                                  |
 | `pnpm fix`            | Auto-fix what's auto-fixable (formatter + lint autofixes).                                                               |
