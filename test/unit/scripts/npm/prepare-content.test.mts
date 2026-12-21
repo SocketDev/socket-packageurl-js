@@ -42,8 +42,8 @@ it('formats the generated files before the release commit', async () => {
       path: 'CHANGELOG.md',
       contents:
         '## [4.4.0](https://github.com/SocketDev/socket-packageurl-js/releases/tag/v4.4.0) - 2026-12-09\n\n' +
-        '- feat: add request agents (0123456)\n' +
-        '- fix: retain Node 18 support (abcdef1)\n',
+        '- fix: retain Node 18 support (abcdef1)\n' +
+        '- feat: add request agents (0123456)\n',
     },
     { path: README_PATH, contents: '# Package URL\n' },
     { path: 'package.json', contents: '{\n  "version": "4.4.0"\n}\n' },
@@ -52,6 +52,29 @@ it('formats the generated files before the release commit', async () => {
 
 it('deduplicates release notes and omits maintenance entries', () => {
   const commits = [
+    { sha: 'bbbbbbb', subject: 'docs: explain setup (#11)' },
+    { sha: 'ccccccc', subject: 'ci: scope workflow permissions (#12)' },
+    { sha: 'ddddddd', subject: 'test: expand coverage (#13)' },
+    { sha: 'eeeeeee', subject: 'fix(ci): pin workflow tools (#14)' },
+    { sha: 'fffffff', subject: 'perf: speed up package lookup (#15)' },
+    { sha: 'ab1234c', subject: 'revert: restore a tool option (#16)' },
+    { sha: 'abcdef0', subject: 'perf(ci): speed up workflow lint (#17)' },
+    { sha: 'abcdef1', subject: 'revert(workflows): restore the old job (#18)' },
+    { sha: 'abcdef2', subject: 'revert: "ci: lock release tools" (#19)' },
+    {
+      sha: 'abcdef3',
+      subject: 'revert: revert "perf(ci): cache workflow tools" (#20)',
+    },
+    { sha: 'abcdef4', subject: 'Revert "fix: change URL parsing" (#21)' },
+    { sha: 'abcdef5', subject: 'Revert "ci: lock release tools" (#22)' },
+    {
+      sha: 'abcdef6',
+      subject: 'revert: "Revert \'fix(ci): pin workflow tools\'" (#23)',
+    },
+    {
+      sha: 'abcdef7',
+      subject: 'Revert "Revert \'feat: add a new package type\'" (#24)',
+    },
     { sha: '1111111', subject: 'fix(purl): normalize npm qualifiers (#1)' },
     { sha: '2222222', subject: 'fix(purl): normalize npm qualifiers (#2)' },
     { sha: '3333333', subject: 'chore: update dev dependencies (#3)' },
@@ -88,6 +111,11 @@ it('deduplicates release notes and omits maintenance entries', () => {
     '- fix(purl): normalize npm qualifiers (#1) (1111111)',
     '- fix(purl): preserve case-sensitive names (#6) (6666666)',
     '- feat(purl): support a new package type (#8) (8888888)',
+    '- perf: speed up package lookup (#15) (fffffff)',
+    '- revert: restore a tool option (#16) (ab1234c)',
+    '- Revert "fix: change URL parsing" (#21) (abcdef4)',
+    '- Revert "Revert \'feat: add a new package type\'" (#24) (abcdef7)',
+    '- docs: explain setup (#11) (bbbbbbb)',
     '- refactor(repo)!: require Node 24 (#10) (aaaaaaa)',
   ])
 })
