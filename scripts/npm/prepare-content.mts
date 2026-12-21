@@ -169,17 +169,50 @@ export function chooseReleaseVersion(
   return candidate
 }
 
+const RELEASE_NOTE_TYPES = ['fix', 'feat', 'perf', 'revert', 'docs']
+const RELEASE_NOTE_HEADER =
+  /^(?<type>[a-z]+)(?:\((?<scope>[^)]*)\))?(?<breaking>!)?:\s*(?<description>.*)$/u
+const CI_SCOPE = /^(?:ci|github-actions|workflows?)$/iu
+const GIT_REVERT = /^revert\s+["']/iu
+const REVERT_PREFIX = /^(?:revert(?:\s+|:\s*)|["']\s*)+/iu
+
 export function changelogSection(
   version: string,
   commits: ReleaseCommit[],
   date = new Date().toISOString().slice(0, 10),
 ): string {
-  const rows = new Map<string, string>()
-  for (const { sha, subject } of commits) {
+  const rows = new Map<string, { rank: number; text: string }>()
+  for (const { body, sha, subject } of commits) {
     const summary = subject.replace(/ \(#\d+\)$/u, '')
+    const header = RELEASE_NOTE_HEADER.exec(summary)?.groups
+    const type =
+      header?.['type'] ?? (GIT_REVERT.test(summary) ? 'revert' : undefined)
+    const reverted =
+      type === 'revert'
+        ? RELEASE_NOTE_HEADER.exec(
+            (header?.['description'] ?? summary)
+              .replace(REVERT_PREFIX, '')
+              .toLowerCase(),
+          )?.groups
+        : undefined
+    if (
+      type === 'ci' ||
+      CI_SCOPE.test(header?.['scope']?.trim() ?? '') ||
+      reverted?.['type'] === 'ci' ||
+      CI_SCOPE.test(reverted?.['scope']?.trim() ?? '')
+    ) {
+      continue
+    }
+    const rank = type === undefined ? -1 : RELEASE_NOTE_TYPES.indexOf(type)
+    const breaking =
+      header?.['breaking'] || /^[ \t]*BREAKING[ -]CHANGE:/mu.test(body ?? '')
+    if (rank === -1 && !breaking) {
+      continue
+    }
+    const noteRank = rank === -1 ? RELEASE_NOTE_TYPES.length : rank
     if (
       /^chore(?:\([^)]*\))?!?:/u.test(summary) ||
-      /^[a-z]+\((?:ci|release|wheelhouse)\)!?:/u.test(summary) ||
+      /^[a-z]+\((?:release|wheelhouse)\)!?:/u.test(summary) ||
       /^refactor\(repo\)!?: replace Wheelhouse with standalone tooling$/iu.test(
         summary,
       ) ||
@@ -189,9 +222,16 @@ export function changelogSection(
     )
       continue
     if (!rows.has(summary))
-      rows.set(summary, `- ${subject} (${sha.slice(0, 7)})`)
+      rows.set(summary, {
+        rank: noteRank,
+        text: `- ${subject} (${sha.slice(0, 7)})`,
+      })
   }
-  const bullets = [...rows.values()].join('\n') || '- Release preparation.'
+  const bullets =
+    [...rows.values()]
+      .sort((left, right) => left.rank - right.rank)
+      .map(row => row.text)
+      .join('\n') || '- Release preparation.'
   return `## [${version}](https://github.com/SocketDev/socket-packageurl-js/releases/tag/v${version}) - ${date}\n\n${bullets}\n\n`
 }
 
