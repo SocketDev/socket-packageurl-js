@@ -1,13 +1,8 @@
 /**
- * @file Build runner. Wraps rolldown's programmatic API behind the same CLI
- *   surface (--src, --types, --watch, --analyze, --needed) the rest of the
- *   fleet's build scripts use.
+ * @file Builds the package bundles and TypeScript declarations.
  */
 
-import { existsSync } from 'node:fs'
-import path from 'node:path'
 import process from 'node:process'
-import { fileURLToPath } from 'node:url'
 
 import { rolldown, watch as rolldownWatch } from 'rolldown'
 import type { InputOptions, RolldownOutput } from 'rolldown'
@@ -19,28 +14,19 @@ import { errorMessage } from './utils/error-message.mts'
 import { configs as rolldownConfigs } from '../.config/rolldown.config.mts'
 import { parseBuildFlags } from './build-args.mts'
 import { getBuildAnalysis } from './build-analysis.mts'
-import { PURL_DIST_ENTRY } from './paths.mts'
 import { runSequence } from './utils/run-command.mts'
 
 import { isMainModule } from './cli.mts'
 import { runMain } from './cli.mts'
 
-type BuildSourceOptions = {
+type BuildOptions = {
+  quiet?: boolean | undefined
+  skipClean?: boolean | undefined
+}
+
+type BuildOutputOptions = {
   analyze?: boolean | undefined
   quiet?: boolean | undefined
-  skipClean?: boolean | undefined
-  verbose?: boolean | undefined
-}
-
-type BuildTypesOptions = {
-  quiet?: boolean | undefined
-  skipClean?: boolean | undefined
-  verbose?: boolean | undefined
-}
-
-type WatchBuildOptions = {
-  quiet?: boolean | undefined
-  verbose?: boolean | undefined
 }
 
 type BuildSourceResult = {
@@ -59,16 +45,12 @@ type SequenceCommand = {
     | undefined
 }
 
-const rootPath = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-)
 /**
  * Build source code with rolldown. Returns { exitCode, buildTime, outputs } for
  * external logging.
  */
 export async function buildSource(
-  options: BuildSourceOptions = {},
+  options: BuildOptions = {},
 ): Promise<BuildSourceResult> {
   const { quiet = false, skipClean = false } = options
 
@@ -150,14 +132,8 @@ export async function buildSource(
 /**
  * Build TypeScript declarations. Returns exitCode for external logging.
  */
-export async function buildTypes(
-  options: BuildTypesOptions = {},
-): Promise<number> {
-  const {
-    quiet = false,
-    skipClean = false,
-    verbose: _verbose = false,
-  } = options
+export async function buildTypes(options: BuildOptions = {}): Promise<number> {
+  const { quiet = false, skipClean = false } = options
 
   if (!quiet) {
     console.log('Building TypeScript declarations')
@@ -196,21 +172,12 @@ export function getErrorMessage(error: unknown): string {
 }
 
 /**
- * Check if build is needed.
- */
-export function isBuildNeeded(): boolean {
-  const distTypesPath = path.join(rootPath, 'dist', 'types', 'index.d.ts')
-
-  return !existsSync(PURL_DIST_ENTRY) || !existsSync(distTypesPath)
-}
-
-/**
  * Watch mode for development with incremental builds (68% faster rebuilds).
  */
 export async function watchBuild(
-  options: WatchBuildOptions = {},
+  options: BuildOutputOptions = {},
 ): Promise<number> {
-  const { quiet = false, verbose = false } = options
+  const { analyze = false, quiet = false } = options
 
   if (!quiet) {
     console.log('Starting watch mode')
@@ -225,7 +192,7 @@ export async function watchBuild(
       watcher.on('event', event => {
         if (event.code === 'BUNDLE_END' && !quiet) {
           console.log(`Rebuild succeeded (${event.duration}ms)`)
-          if (verbose) {
+          if (analyze) {
             const analysis = getBuildAnalysis()
             console.log(`Bundle size: ${analysis.totalSize}`)
           }
@@ -254,8 +221,8 @@ export async function watchBuild(
   }
 }
 
-async function buildAll(config: BuildSourceOptions): Promise<number> {
-  const { quiet, verbose, analyze } = {
+async function buildAll(config: BuildOutputOptions): Promise<number> {
+  const { quiet, analyze } = {
     __proto__: null,
     ...config,
   } as typeof config
@@ -269,7 +236,7 @@ async function buildAll(config: BuildSourceOptions): Promise<number> {
   }
   let exitCode = await runSequence([
     {
-      args: ['scripts/clean.mts', '--dist', '--types', '--quiet'],
+      args: ['scripts/clean.mts', '--dist', '--quiet'],
       command: 'node',
     },
   ])
@@ -284,11 +251,9 @@ async function buildAll(config: BuildSourceOptions): Promise<number> {
   const results = await Promise.allSettled([
     buildSource({
       quiet,
-      verbose,
       skipClean: true,
-      analyze: analyze,
     }),
-    buildTypes({ quiet, verbose, skipClean: true }),
+    buildTypes({ quiet, skipClean: true }),
   ])
 
   const srcResult: BuildSourceResult =
@@ -321,8 +286,8 @@ async function buildAll(config: BuildSourceOptions): Promise<number> {
   return exitCode
 }
 
-async function buildSourceOnly(config: BuildSourceOptions): Promise<number> {
-  const { quiet, verbose, analyze } = {
+async function buildSourceOnly(config: BuildOutputOptions): Promise<number> {
+  const { quiet, analyze } = {
     __proto__: null,
     ...config,
   } as typeof config
@@ -331,8 +296,6 @@ async function buildSourceOnly(config: BuildSourceOptions): Promise<number> {
   }
   const { buildTime, exitCode: srcExitCode } = await buildSource({
     quiet,
-    verbose,
-    analyze: analyze,
   })
   const exitCode = srcExitCode
   if (exitCode === 0 && !quiet) {
@@ -350,12 +313,14 @@ async function buildSourceOnly(config: BuildSourceOptions): Promise<number> {
   return exitCode
 }
 
-async function buildTypesOnly(config: BuildTypesOptions): Promise<number> {
-  const { quiet, verbose } = config
+async function buildTypesOnly(
+  config: Pick<BuildOptions, 'quiet'>,
+): Promise<number> {
+  const { quiet } = config
   if (!quiet) {
     console.log('Building TypeScript declarations only')
   }
-  const exitCode = await buildTypes({ quiet, verbose })
+  const exitCode = await buildTypes({ quiet })
   if (exitCode === 0 && !quiet) {
     console.log('Type declarations built')
   }
@@ -367,17 +332,6 @@ async function main(): Promise<void> {
     const values = parseBuildFlags()
 
     const quiet = [values.quiet, values.silent].includes(true)
-    const verbose = values.verbose
-
-    // Check if build is needed
-    if (values.needed && !isBuildNeeded()) {
-      if (!quiet) {
-        console.log('Build artifacts exist, skipping build')
-      }
-      process.exitCode = 0
-      return
-    }
-
     if (!quiet) {
       printHeader('Build Runner')
     }
@@ -386,23 +340,22 @@ async function main(): Promise<void> {
 
     // Handle watch mode
     if (values.watch) {
-      exitCode = await watchBuild({ quiet, verbose })
+      exitCode = await watchBuild({ quiet, analyze: values.analyze })
     }
     // Build types only
     else if (values.types && !values.src) {
-      exitCode = await buildTypesOnly({ quiet, verbose })
+      exitCode = await buildTypesOnly({ quiet })
     }
     // Build source only
     else if (values.src && !values.types) {
       exitCode = await buildSourceOnly({
         quiet,
-        verbose,
         analyze: values.analyze,
       })
     }
     // Build everything (default)
     else {
-      exitCode = await buildAll({ quiet, verbose, analyze: values.analyze })
+      exitCode = await buildAll({ quiet, analyze: values.analyze })
     }
 
     // Print final status and footer
@@ -426,7 +379,7 @@ async function main(): Promise<void> {
 
 const SCRIPT_META = {
   describe: 'builds source and type declarations',
-  help: 'Build Runner\n\nUsage: pnpm build [options]\n\nOptions:\n  --help       Show this help message\n  --src        Build source code only\n  --types      Build TypeScript declarations only\n  --watch      Watch mode with incremental rebuilds\n  --needed     Only build if dist files are missing\n  --analyze    Show bundle size analysis\n  --quiet, --silent  Suppress progress messages\n  --verbose    Show detailed build output\n\nExamples:\n  pnpm build              # Full build (source + types)\n  pnpm build --src        # Build source only\n  pnpm build --types      # Build types only\n  pnpm build --watch      # Watch mode\n  pnpm build --analyze    # Build with size analysis',
+  help: 'Build Runner\n\nUsage: pnpm build [options]\n\nOptions:\n  --help       Show this help message\n  --src        Build source code only\n  --types      Build TypeScript declarations only\n  --watch      Watch mode with incremental rebuilds\n  --analyze    Show bundle size analysis\n  --quiet, --silent  Suppress progress messages\n\nExamples:\n  pnpm build              # Full build (source + types)\n  pnpm build --src        # Build source only\n  pnpm build --types      # Build types only\n  pnpm build --watch      # Watch mode\n  pnpm build --analyze    # Build with size analysis',
   json: 'result',
 } as const
 
